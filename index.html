@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flora Flowers — Sevgiyle, Özenle, Sonsuza</title>
+  <meta name="description"
+    content="Flora Flowers: Sevgiyle hazırlanan el yapımı buketler, taze zambaklar, güller ve özel gün aranjmanları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="header-left-tools">
+          <button class="icon-btn" id="mobileMenuToggle" aria-label="Menüyü Aç">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="16" y2="17" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="searchToggleBtn" aria-label="Buket Ara">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+        </div>
+
+        <a href="#hero" class="brand-logo" aria-label="Flora Flowers Ana Sayfa">
+          <span class="brand-word">FLORA</span>
+          <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="24" cy="24" r="4.5" />
+            <path d="M24 19.5C24 12.5 18.5 7 24 7C29.5 7 24 12.5 24 19.5Z" />
+            <path d="M24 28.5C24 35.5 29.5 41 24 41C18.5 41 24 35.5 24 28.5Z" />
+            <path d="M19.5 24C12.5 24 7 29.5 7 24C7 18.5 12.5 24 19.5 24Z" />
+            <path d="M28.5 24C35.5 24 41 18.5 41 24C41 29.5 35.5 24 28.5 24Z" />
+            <path d="M20.8 20.8C15.8 15.8 15.8 9.2 12 12C9.2 15.8 15.8 15.8 20.8 20.8Z" />
+            <path d="M27.2 27.2C32.2 32.2 32.2 38.8 36 36C38.8 32.2 32.2 32.2 27.2 27.2Z" />
+            <path d="M27.2 20.8C32.2 15.8 38.8 15.8 36 12C32.2 9.2 32.2 15.8 27.2 20.8Z" />
+            <path d="M20.8 27.2C15.8 32.2 9.2 32.2 12 36C15.8 38.8 15.8 32.2 20.8 27.2Z" />
+          </svg>
+          <span class="brand-word">FLOWERS</span>
+        </a>
+
+        <div class="header-right-tools">
+          <a
+            href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Flora Flowers Instagram"
+            title="Instagram (@florafloweers)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <button class="icon-btn" id="favoritesToggleBtn" aria-label="Favorilerim">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12 20.5s-7.5-4.7-9.2-9.2C1.6 8.1 3.7 5 6.8 5c2 0 3.7 1.1 5.2 2.9C13.5 6.1 15.2 5 17.2 5c3.1 0 5.2 3.1 4 6.3-1.7 4.5-9.2 9.2-9.2 9.2z" />
+            </svg>
+            <span class="badge-count hidden" id="favCountBadge">0</span>
+          </button>
+          <button class="icon-btn cart-trigger" id="cartOpenBtn" aria-label="Sepeti Aç">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M6 6h15l-1.5 9h-12z" />
+              <path d="M6 6L5 3H2" />
+              <circle cx="9.5" cy="20" r="1.5" />
+              <circle cx="17.5" cy="20" r="1.5" />
+            </svg>
+            <span class="badge-count" id="cartCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Ana Navigasyon">
+        <a href="#hero" class="nav-link active">Ana Sayfa</a>
+        <a href="#about" class="nav-link">Hakkımızda</a>
+        <a href="#categories" class="nav-link">Kategoriler</a>
+        <div class="nav-dropdown">
+          <a href="#bestsellers" class="nav-link">
+            Ürünler
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <button type="button" data-filter="all">Tüm Buketler</button>
+            <button type="button" data-filter="Düğün">Düğün Buketleri</button>
+            <button type="button" data-filter="Doğum Günü">Doğum Günü</button>
+            <button type="button" data-filter="Yıldönümü">Yıldönümü</button>
+            <button type="button" data-filter="Güller">Özel Güller</button>
+            <button type="button" data-filter="Yeni Bebek">Yeni Bebek</button>
+          </div>
+        </div>
+        <a href="#contact" class="nav-link">İletişim</a>
+      </nav>
+    </div>
+
+    <!-- Search Bar Drawer -->
+    <div class="search-bar-panel" id="searchBarPanel" aria-hidden="true">
+      <div class="search-bar-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <input type="search" id="searchInput"
+          placeholder="Buket adı, çiçek türü veya özel gün arayın (örn: Gül, Düğün, Bahar)..." />
+        <button type="button" class="search-clear-btn" id="searchCloseBtn">Kapat</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (Inspired by Image 2: Flora Flowers Pink Lilies & Editorial Composition) -->
+    <section class="hero-section" id="hero">
+      <div class="hero-paper-grain" aria-hidden="true"></div>
+      <div class="hero-container">
+        <!-- Top-right floating editorial note from Image 2 -->
+        <div class="hero-top-note">
+          <div class="note-heading-row">
+            <span class="note-title">Mutluluk çiçeklerde saklı.</span>
+            <span class="note-line"></span>
+            <span class="sparkle-star small" aria-hidden="true">✦</span>
+          </div>
+          <p class="note-body">
+            Uzun günler, sıcak gökyüzü ve güneş gibi hissettiren çiçekler.
+          </p>
+        </div>
+
+        <!-- Left Hero Typography & Story -->
+        <div class="hero-left">
+          <div class="hero-title-wrap">
+            <h1 class="hero-display-title">
+              <span class="title-line">FLORA</span>
+              <span class="title-line">FLOWERS</span>
+            </h1>
+            <span class="sparkle-star hero-star" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="hero-pill-badge">
+            <span>Sevgiyle</span>
+            <span class="dot">•</span>
+            <span>Özenle</span>
+            <span class="dot">•</span>
+            <span>Sonsuza</span>
+          </div>
+
+          <blockquote class="hero-quote">
+            “Bazı çiçekler hiç solmaz,<br />
+            bazı duygular ise hiç kaybolmaz.<br />
+            Her çiçek, içinde küçük bir mutluluk taşır.<br />
+            Sevgiyle yapıldı, her anı güzelleştirmek için tasarlandı.”
+          </blockquote>
+
+          <div class="hero-cta-row">
+            <a href="#about" class="btn-pill btn-solid">DAHA FAZLA</a>
+            <a href="#bestsellers" class="btn-pill btn-outline">ALIŞVERİŞ</a>
+          </div>
+
+          <!-- Decorative stamps & checkerboard cue from Image 2 -->
+          <div class="hero-bottom-stamps">
+            <svg class="mini-flower-stamp" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+              <circle cx="20" cy="20" r="4.2" />
+              <ellipse cx="20" cy="10" rx="3.4" ry="6.2" />
+              <ellipse cx="20" cy="30" rx="3.4" ry="6.2" />
+              <ellipse cx="10" cy="20" rx="6.2" ry="3.4" />
+              <ellipse cx="30" cy="20" rx="6.2" ry="3.4" />
+              <ellipse cx="13" cy="13" rx="3.3" ry="5.8" transform="rotate(-45 13 13)" />
+              <ellipse cx="27" cy="27" rx="3.3" ry="5.8" transform="rotate(-45 27 27)" />
+              <ellipse cx="27" cy="13" rx="3.3" ry="5.8" transform="rotate(45 27 13)" />
+              <ellipse cx="13" cy="27" rx="3.3" ry="5.8" transform="rotate(45 13 27)" />
+            </svg>
+            <span class="sparkle-star stamp-star" aria-hidden="true">✦</span>
+            <div class="circular-stamp" aria-label="Flora Flowers Rozeti">
+              <svg viewBox="0 0 100 100" class="stamp-ring-svg">
+                <defs>
+                  <path id="stampCirclePath" d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" />
+                </defs>
+                <text font-size="10.2" font-weight="700" letter-spacing="2.2" fill="currentColor">
+                  <textPath href="#stampCirclePath">FLORA FLOWERS • FLORA FLOWERS • </textPath>
+                </text>
+              </svg>
+              <span class="stamp-heart">♥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Showcase: Pink Cloud Card + Checkerboard + Pink Stargazer Lilies -->
+        <div class="hero-right">
+          <div class="hero-checkerboard" aria-hidden="true"></div>
+          <div class="hero-pink-cloud-card" aria-hidden="true">
+            <div class="cloud-puff cloud-1"></div>
+            <div class="cloud-puff cloud-2"></div>
+            <span class="card-sparkle s1">✦</span>
+            <span class="card-sparkle s2">✦</span>
+          </div>
+          <figure class="hero-lily-figure">
+            <img src="assets/images/hero-lilies.png" alt="Pembe Stargazer Zambak Buketi" class="hero-lily-img" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLOWER CATEGORIES (Matching Image 1's 5 Circular Line-Art Badges) -->
+    <section class="categories-section" id="categories">
+      <div class="watercolor-wash wash-left" aria-hidden="true"></div>
+      <div class="section-container">
+        <header class="section-header">
+          <h2 class="section-title">ÇİÇEK KATEGORİLERİ</h2>
+          <p class="section-subtitle">
+            Her özel an için mükemmel çiçekleri bulmak üzere kategorilerimizi keşfedin.
+            Canlı güllerden zarif zambaklara kadar her zevke ve kutlamaya hitap eden seçkin tasarımlar.
+          </p>
+        </header>
+
+        <div class="categories-grid" role="tablist" aria-label="Çiçek Kategorileri">
+          <button class="category-card" data-category="Yeni Bebek" role="tab" aria-selected="false">
+            <div class="category-circle">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M32 14c4.4 0 8 3.6 8 8 0 3.2-1.8 5.9-4.5 7.2 4.3 2.1 7.5 6.9 7.5 13.8 0 4.5-4.9 7-11 7s-11-2.5-11-7c0-6.9 3.2-11.7 7.5-13.8C25.8 27.9 24 25.2 24 22c0-4.4 3.6-8 8-8z" />
+                <path d="M27.5 22.5c1 .8 2.2 1.2 4.5 1.2s3.5-.4 4.5-1.2" />
+                <path d="M23 35l18 6M41 35l-18 6" />
+                <path d="M18 19c-2-2-5 0-3.5 2.7C16 24.4 19 25 19 25s2.8-1.1 3-3.5c.2-2.2-2-3.5-4-2.5z" />
+                <path
+                  d="M46 16c-1.5-1.5-3.8 0-2.7 2.1 1.1 2.1 3.3 2.5 3.3 2.5s2.1-.9 2.2-2.7c.2-1.7-1.5-2.7-2.8-1.9z" />
+              </svg>
+            </div>
+            <span class="category-label">Yeni Bebek</span>
+          </button>
+
+          <button class="category-card" data-category="Yıldönümü" role="tab" aria-selected="false">
+            <div class="category-circle">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M22 44l-8-22 18 4 14 14-24 4z" />
+                <path d="M22 44l-5 6M22 44l6 5" />
+                <path d="M18 39c3-1 6 1 7 4" />
+                <circle cx="24" cy="20" r="3.5" />
+                <circle cx="33" cy="18" r="3.5" />
+                <circle cx="40" cy="25" r="3.5" />
+                <path d="M27 16l2-3M37 16l3-2M44 24l3-1" />
+              </svg>
+            </div>
+            <span class="category-label">Yıldönümü</span>
+          </button>
+
+          <button class="category-card" data-category="Doğum Günü" role="tab" aria-selected="false">
+            <div class="category-circle">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <ellipse cx="25" cy="24" rx="7.5" ry="9.5" />
+                <ellipse cx="40" cy="28" rx="6.5" ry="8.5" />
+                <path d="M25 33.5l-1.5 2.5h3L25 33.5z" />
+                <path d="M40 36.5l-1.5 2.5h3L40 36.5z" />
+                <path d="M25 36c-2 5 2 8 0 13" />
+                <path d="M40 39c2 4-2 7 0 11" />
+              </svg>
+            </div>
+            <span class="category-label">Doğum Günü</span>
+          </button>
+
+          <button class="category-card" data-category="Güller" role="tab" aria-selected="false">
+            <div class="category-circle">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M32 30v21" />
+                <path d="M32 39c-5 0-8-3-8-6 4 0 8 2 8 6z" />
+                <path d="M32 42c5 0 8-3 8-6-4 0-8 2-8 6z" />
+                <path
+                  d="M25 22c0 5 3.5 8 7 8s7-3 7-8c0-3-1.5-5.5-3-7-1.2 1.5-2.5 2-4 2s-2.8-.5-4-2c-1.5 1.5-3 4-3 7z" />
+                <path d="M29 19c1.5-2 4.5-2 6 0 1 1.5 0 3.5-3 4.5-2.5-.8-4-2.8-3-4.5z" />
+              </svg>
+            </div>
+            <span class="category-label">Güller</span>
+          </button>
+
+          <button class="category-card" data-category="Düğün" role="tab" aria-selected="false">
+            <div class="category-circle">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="26" cy="36" r="9.5" />
+                <circle cx="26" cy="36" r="6.5" />
+                <circle cx="38" cy="36" r="9.5" />
+                <circle cx="38" cy="36" r="6.5" />
+                <path d="M32 23.5s-5-3.4-5-6.5a3 3 0 0 1 5-2.2A3 3 0 0 1 37 17c0 3.1-5 6.5-5 6.5z" />
+              </svg>
+            </div>
+            <span class="category-label">Düğün</span>
+          </button>
+        </div>
+
+        <div class="active-filter-bar hidden" id="activeFilterBar">
+          <span id="activeFilterText"></span>
+          <button type="button" class="reset-filter-btn" id="resetFilterBtn">Tümünü Göster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BEST-SELLERS (Matching Image 1's 3-Column Pink Circle Bouquet Grid) -->
+    <section class="bestsellers-section" id="bestsellers">
+      <div class="watercolor-wash wash-right" aria-hidden="true"></div>
+      <div class="watercolor-wash wash-bottom-left" aria-hidden="true"></div>
+      <div class="section-container">
+        <header class="section-header">
+          <h2 class="section-title">BUKET KOLEKSİYONUMUZ</h2>
+          <p class="section-subtitle">
+            Hiç solmayan el yapımı şönil çiçek buketlerimizi keşfedin.
+            Her özel günü ölümsüz kılmak için sevgiyle hazırlanan tasarımlarımız.
+          </p>
+        </header>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>Aradığınız kriterlere uygun buket bulunamadı.</p>
+          <button type="button" class="btn-pill btn-outline" id="emptyResetBtn">Tüm Buketleri Göster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT / ATELIER STORY (Modern editorial addition) -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-content">
+            <span class="eyebrow-tag">FLORA FLOWERS ATÖLYESİ</span>
+            <h2 class="about-title">Her Yaprakta Zarafet,<br />Her Bukette Bir Hikaye</h2>
+            <p class="about-text">
+              Günün ilk ışıklarıyla seçilen taptaze mezat çiçeklerini modern Kore ve Avrupa buketleme teknikleriyle
+              buluşturuyoruz.
+              İster romantik bir yıldönümü, ister sıcak bir kutlama; her aranjmanı kişisel bir sanat eseri özeniyle
+              hazırlıyoruz.
+            </p>
+            <div class="about-features">
+              <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                  <strong>Aynı Gün Teslimat</strong>
+                  <p>16:00’a kadar verilen siparişler özel su kapsülü ile aynı gün kapınızda.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                  <strong>7 Gün Tazelik Garantisi</strong>
+                  <p>Doğrudan üreticiden günlük seçilen birinci sınıf çiçekler.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">✦</span>
+                <div>
+                  <strong>Kişisel Not Kartı</strong>
+                  <p>Her bukete özel tasarlanmış balmumu mühürlü kart hediyesi.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-visual-card">
+            <div class="about-card-frame">
+              <div class="about-quote-box">
+                <span class="about-quote-mark">“</span>
+                <p>Çiçekler kelimelerin yetmediği yerde kalbin konuştuğu en zarif dildir.</p>
+                <span class="about-signature">— Flora Flowers Tasarım Ekibi</span>
+              </div>
+              <div class="about-stats">
+                <div class="stat-pill">
+                  <strong>%100</strong>
+                  <span>Taze Kesim</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>2.400+</strong>
+                  <span>Mutlu Teslimat</span>
+                </div>
+                <div class="stat-pill">
+                  <strong>4.9 ★</strong>
+                  <span>Müşteri Puanı</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INSTAGRAM & SOSYAL MEDYA -->
+    <section class="social-showcase-section" id="social">
+      <div class="section-container">
+        <div class="social-banner">
+          <div class="social-banner-copy">
+            <span class="eyebrow-tag">@FLORAFLOWEERS</span>
+            <h2 class="social-banner-title">Instagram’da Günlük Buket İlhamları</h2>
+            <p class="social-banner-text">
+              En yeni buket tasarımlarımızı, günlük taze mezat çiçeklerimizi ve atölyeden özel kareleri Instagram’da keşfedin;
+              anında sipariş ve bilgi için WhatsApp hattımızdan bize yazın.
+            </p>
+          </div>
+          <div class="social-banner-actions">
+            <a
+              href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill btn-instagram"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram’da Takip Et</span>
+            </a>
+            <button type="button" class="btn-pill btn-whatsapp" id="bannerWhatsappBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>WhatsApp Sohbet Başlat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT & CUSTOM ORDER -->
+    <section class="contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <span class="eyebrow-tag">BİZE ULAŞIN</span>
+            <h2 class="contact-title">Özel Tasarım &amp; Kurumsal Sipariş</h2>
+            <p class="contact-desc">
+              Düğün, nişan veya size özel renk paletinde bir buket mi hayal ediyorsunuz?
+              Çiçek tasarımcılarımızla iletişime geçin, hayalinizdeki aranjmanı birlikte oluşturalım.
+            </p>
+            <ul class="contact-details">
+              <li><strong>Atölye:</strong> Merkez/Uşak</li>
+              <li><strong>Telefon:</strong> +90 551 138 15 53</li>
+              <li><strong>E-posta:</strong> Florafloweers@gmail.com</li>
+              <li><strong>Instagram:</strong> <a href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA==" target="_blank" rel="noopener noreferrer" class="inline-social-link">@florafloweers</a></li>
+            </ul>
+            <div class="contact-social-row">
+              <a
+                href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-chip social-chip-ig"
+              >
+                Instagram’a Git
+              </a>
+              <button type="button" class="social-chip social-chip-wp" id="contactWhatsappBtn">
+                WhatsApp ile Yaz
+              </button>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label for="contactName">Adınız Soyadınız</label>
+              <input type="text" id="contactName" required placeholder="Örn: Zeynep Yılmaz" />
+            </div>
+            <div class="form-row">
+              <label for="contactEmail">E-posta Adresiniz</label>
+              <input type="email" id="contactEmail" required placeholder="zeynep@ornek.com" />
+            </div>
+            <div class="form-row">
+              <label for="contactMessage">Buket Tercihiniz veya Mesajınız</label>
+              <textarea id="contactMessage" rows="3" required
+                placeholder="Renk tonları, teslimat tarihi ve özel notunuzu paylaşın..."></textarea>
+            </div>
+            <button type="submit" class="btn-pill btn-solid full-width">MESAJ GÖNDER</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">FLORA ✿ FLOWERS</span>
+        <p>Sevgiyle, özenle, sonsuza. Modern çiçekçilik stüdyosu.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Ana Sayfa</a>
+        <a href="#categories">Kategoriler</a>
+        <a href="#bestsellers">Buketler</a>
+        <a href="#about">Hakkımızda</a>
+        <a href="#contact">İletişim</a>
+        <a href="https://www.shopier.com/FloraFloweers" target="_blank" rel="noopener noreferrer">Shopier Mağaza</a>
+        <a href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <p class="footer-copy">© 2026 Flora Flowers. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop hidden" id="productModalBackdrop" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle">
+    <div class="product-modal">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Pencereyi Kapat">✕</button>
+      <div class="modal-visual">
+        <div class="modal-pink-circle"></div>
+        <img id="modalImage" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <span class="modal-category" id="modalCategory"></span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-old-price" id="modalOldPrice"></span>
+        </div>
+        <p class="modal-description" id="modalDescription"></p>
+
+        <div class="modal-sizes">
+          <span class="option-label">Buket Boyutu</span>
+          <div class="size-pills" id="sizePills">
+            <button type="button" class="size-pill active" data-multiplier="1" data-size="Standart">Standart</button>
+            <button type="button" class="size-pill" data-multiplier="1.3" data-size="Büyük">Büyük (+%30)</button>
+            <button type="button" class="size-pill" data-multiplier="1.6" data-size="Deluxe">Deluxe (+%60)</button>
+          </div>
+        </div>
+
+        <div class="modal-note">
+          <label for="giftNoteInput" class="option-label">Hediye Notunuz (İsteğe Bağlı)</label>
+          <input type="text" id="giftNoteInput" placeholder="Kartınıza yazılacak mesaj..." maxlength="140" />
+        </div>
+
+        <div class="modal-actions-stack">
+          <button type="button" class="btn-pill btn-solid full-width" id="modalAddToCartBtn">SEPETE EKLE</button>
+          <a href="https://www.shopier.com/FloraFloweers" target="_blank" rel="noopener noreferrer"
+            class="btn-pill btn-outline full-width" id="modalShopierBtn">SHOPİER İLE HEMEN SATIN AL</a>
+          <button type="button" class="btn-pill btn-whatsapp full-width" id="modalWhatsappBtn">WHATSAPP İLE BİLGİ AL / SİPARİŞ VER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <aside class="cart-drawer-backdrop hidden" id="cartDrawerBackdrop" aria-hidden="true">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>Alışveriş Sepeti</h3>
+        <button type="button" class="modal-close-btn" id="cartCloseBtn" aria-label="Sepeti Kapat">✕</button>
+      </div>
+      <div class="cart-items-list" id="cartItemsList"></div>
+      <div class="cart-drawer-footer">
+        <div class="cart-total-row">
+          <span>Toplam Tutar</span>
+          <strong id="cartSubtotal">₺0</strong>
+        </div>
+        <div class="cart-footer-actions">
+          <button type="button" class="btn-pill btn-solid full-width" id="checkoutBtn">SİPARİŞİ TAMAMLA</button>
+          <button type="button" class="btn-pill btn-whatsapp full-width" id="cartWhatsappBtn">WHATSAPP İLE SİPARİŞİ GÖNDER</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Social & WhatsApp Live Chat Widget -->
+  <div class="floating-social-dock" id="floatingSocialDock">
+    <div class="wp-chat-box hidden" id="wpChatBox" role="dialog" aria-label="WhatsApp Sohbet Kutusu">
+      <div class="wp-chat-header">
+        <div class="wp-chat-brand">
+          <span class="wp-avatar">🌸</span>
+          <div>
+            <strong>Flora Flowers Destek</strong>
+            <span class="wp-status"><span class="online-dot"></span> Çevrimiçi • Hızlı Yanıt</span>
+          </div>
+        </div>
+        <button type="button" class="wp-close-btn" id="wpChatCloseBtn" aria-label="Sohbeti Kapat">✕</button>
+      </div>
+      <div class="wp-chat-body">
+        <div class="wp-bubble">
+          Merhaba! 🌸 Flora Flowers’a hoş geldiniz. Buketlerimiz, özel tasarım veya aynı gün teslimat hakkında bize hemen yazabilirsiniz.
+        </div>
+        <div class="wp-quick-chips" id="wpQuickChips">
+          <button type="button" class="wp-chip" data-msg="Merhaba, bugün aynı gün teslimat mümkün mü?">Aynı gün teslimat?</button>
+          <button type="button" class="wp-chip" data-msg="Merhaba, özel tasarım buket yaptırmak istiyorum.">Özel buket tasarımı</button>
+          <button type="button" class="wp-chip" data-msg="Merhaba, buket fiyatları ve stok hakkında bilgi alabilir miyim?">Fiyat &amp; stok bilgisi</button>
+        </div>
+      </div>
+      <form class="wp-chat-form" id="wpChatForm">
+        <input type="text" id="wpChatInput" placeholder="Mesajınızı yazın..." autocomplete="off" />
+        <button type="submit" class="wp-send-btn" aria-label="WhatsApp'ta Gönder">Gönder</button>
+      </form>
+    </div>
+
+    <div class="floating-buttons-row">
+      <a
+        href="https://www.instagram.com/florafloweers?avpt=MWlnczNoNW00Z3NvbA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fab-btn fab-instagram"
+        aria-label="Instagram'da Takip Et"
+        title="Instagram (@florafloweers)"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="fab-btn fab-whatsapp"
+        id="wpChatToggleBtn"
+        aria-label="WhatsApp Sohbeti Aç"
+        title="WhatsApp Canlı Sohbet"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span class="fab-label">WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
